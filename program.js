@@ -19,8 +19,6 @@ window.SWING_PROGRAM = {
   updated: "2026-11-29",
 
   shows: [
-    { date: "2026-11-29", time: "20:00", act: "AURA Trio" },
-
     { date: "2026-12-04", time: "20:00", act: "Дует Симбио" },
     { date: "2026-12-04", time: "23:00", act: "Tornado" },
     { date: "2026-12-05", time: "22:00", act: "Monikah" },
