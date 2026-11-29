@@ -24,7 +24,7 @@ window.SWING_PROGRAM = {
     { date: "2026-12-04", time: "20:00", act: "Дует Симбио" },
     { date: "2026-12-04", time: "23:00", act: "Tornado" },
     { date: "2026-12-05", time: "22:00", act: "Monikah" },
-    { date: "2026-12-05", time: "23:00", act: "Dirty Purchase" },
+    { date: "2026-12-05", time: "23:00", act: "Amalia & Dirty Purchase" },
     { date: "2026-12-08", time: "19:00", act: "Sofia Youth", sub: "Тихо четене" },
     { date: "2026-12-11", time: "20:00", act: "Elittna & Slaggs", allAges: true },
     { date: "2026-12-12", time: "23:00", act: "Vibe City" },
