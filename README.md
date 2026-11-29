@@ -13,7 +13,7 @@ The SWING homepage. Static site, no build step — Vercel deploys every commit t
    { date: "2026-12-05", time: "23:00", act: "Example DJ", allAges: true },
    ```
 
-   Two shows on one night = two lines with the same date. `sub` and `allAges` are optional.
+   Two shows on one night = two lines with the same date. `sub` and `allAges` are optional. `noReserve: true` keeps a show on the program but out of the reservation form (e.g. New Year's Eve).
 4. **Commit changes** (keep "Commit directly to main"). Refresh swingsofia.com after half a minute.
 
 Past dates disappear from the page by themselves. A cancelled gig: delete its line. A changed time: edit the time.

@@ -186,7 +186,7 @@ footer a{text-decoration:none}
       tag_hot: 'High interest', tag_sold: 'TABLES SOLD OUT',
       note_sold: 'All tables for this show are booked. Walk-ins are still welcome — the bar is open. Or pick another night, or call 089 684 0161 to ask about a waiting list.', note_hot: 'High interest — tables for this one are going fast.', note_left: 'Only {n} seats left for this show.',
       e_full: 'Sorry — the last tables for this show just went. Walk-ins are still welcome, or pick another night, or call 089 684 0161.', e_left: 'Only {n} seats left for this show — try a smaller group or another night.',
-      e_name: 'Tell us your name.', e_guests: 'How many of you?', e_phone: 'We need a phone number to reach you.', e_email: 'That email doesn’t look right.', e_event: 'Pick a night.',
+      e_name: 'Tell us your name.', e_guests: 'How many of you?', e_phone: 'We need a phone number to reach you.', e_email: 'That email doesn’t look right.', e_event: 'Pick a night.', e_closed: 'Online reservations are not open for this night. Call us: 089 684 0161.',
       e_rate: 'Too many bookings from this device. Call us instead: 089 684 0161.', e_delivery: 'Something went wrong on our side. Please call 089 684 0161 and we’ll sort it out.', e_net: 'No connection. Try again, or call 089 684 0161.',
       done_h: 'Table booked.', d_night: 'Night', d_guests: 'Guests', d_name: 'Name', done_call: 'Changes, questions, a bigger group? Call us:', done_email: 'We’ve sent a copy to your email.', ref: 'Ref', done_program: 'See the program', done_menu: 'The menu ↗',
       days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -200,7 +200,7 @@ footer a{text-decoration:none}
       tag_hot: 'Голям интерес', tag_sold: 'НЯМА СВОБОДНИ МАСИ',
       note_sold: 'Всички маси за този концерт са заети. Без резервация си добре дошъл — барът е отворен. Или избери друга вечер, или се обади на 089 684 0161 за списък с чакащи.', note_hot: 'Голям интерес — масите за този концерт свършват бързо.', note_left: 'Остават само {n} места за този концерт.',
       e_full: 'Съжаляваме — последните маси за този концерт току-що се заеха. Без резервация си добре дошъл, или избери друга вечер, или се обади на 089 684 0161.', e_left: 'Остават само {n} места за този концерт — опитай с по-малка компания или друга вечер.',
-      e_name: 'Кажи ни името си.', e_guests: 'Колко сте?', e_phone: 'Трябва ни телефон, за да те намерим.', e_email: 'Имейлът не изглежда наред.', e_event: 'Избери вечер.',
+      e_name: 'Кажи ни името си.', e_guests: 'Колко сте?', e_phone: 'Трябва ни телефон, за да те намерим.', e_email: 'Имейлът не изглежда наред.', e_event: 'Избери вечер.', e_closed: 'За тази вечер няма онлайн резервации. Обади се: 089 684 0161.',
       e_rate: 'Твърде много резервации от това устройство. Обади се: 089 684 0161.', e_delivery: 'Нещо се обърка при нас. Моля, обади се на 089 684 0161 и ще го уредим.', e_net: 'Няма връзка. Опитай пак или се обади на 089 684 0161.',
       done_h: 'Масата е запазена.', d_night: 'Вечер', d_guests: 'Гости', d_name: 'Име', done_call: 'Промяна, въпрос, по-голяма компания? Обади ни се:', done_email: 'Изпратихме копие на имейла ти.', ref: 'Номер', done_program: 'Към програмата', done_menu: 'Менюто ↗',
       days: ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], months: ['ян', 'фев', 'март', 'апр', 'май', 'юни', 'юли', 'авг', 'сеп', 'окт', 'ноем', 'дек']
@@ -218,11 +218,13 @@ footer a{text-decoration:none}
     return t.days[d.getDay()] + ' ' + d.getDate() + ' ' + t.months[d.getMonth()] + (time ? ' · ' + time : '') + (act ? ' · ' + act : '');
   }
 
-  var shows = [];
+  var shows = [], closed = {};   // closed: dates with a noReserve show - no online booking at all that night
   try {
     var now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     shows = (window.SWING_PROGRAM && window.SWING_PROGRAM.shows || []).filter(function (s) { return s && s.date && s.act && parseDate(s.date).getTime() >= t0; })
       .sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
+    shows.forEach(function (s) { if (s.noReserve) closed[s.date] = true; });
+    shows = shows.filter(function (s) { return !s.noReserve; });
   } catch (e) {}
 
   var AV = null;   // /api/availability → { "date|time": { guests, cap, left, status } }
@@ -307,7 +309,7 @@ footer a{text-decoration:none}
     var nightVal = $('#night').value, night, time = '', act = '', lbl;
     if (!nightVal) return invalid('night', 'event');
     if (nightVal === 'other') {
-      night = $('#other-date').value; if (!night) return invalid('other-date', 'event'); lbl = label(night, '', '') + ' · ' + T[lang].other;
+      night = $('#other-date').value; if (!night) return invalid('other-date', 'event'); if (closed[night]) return invalid('other-date', 'closed'); lbl = label(night, '', '') + ' · ' + T[lang].other;
     } else {
       var p = nightVal.split('|'); night = p[0]; time = p[1]; act = p.slice(2).join('|'); lbl = label(night, time, act);
     }

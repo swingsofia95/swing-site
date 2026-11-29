@@ -283,6 +283,13 @@ module.exports = async (req, res) => {
   if (v.error) return res.status(400).json({ ok: false, error: v.error });
   const r = v.data, id = ref();
 
+  // Shows marked noReserve in program.js take no online bookings; "just the bar" is closed on those dates too.
+  try {
+    const shows = await C.loadProgram();
+    const shut = r.time ? shows.some(s => s.date === r.night && (s.time || '') === r.time && s.noReserve) : shows.some(s => s.date === r.night && s.noReserve);
+    if (shut) return res.status(400).json({ ok: false, error: 'closed' });
+  } catch (e) { console.error('noReserve check failed:', e.message); }
+
   // Capacity: with the Redis store, seats are counted per show and a booking over the cap is refused.
   const key = C.eventKey(r.night, r.time);
   let seats = null;
