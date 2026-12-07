@@ -29,13 +29,13 @@ window.SWING_PROGRAM = {
     { date: "2026-12-12", time: "23:00", act: "Vibe City" },
     { date: "2026-12-13", time: "19:00", act: "Social Experiment & Rekviem & Velmora", allAges: true },
     { date: "2026-12-16", time: "19:00", act: "B.D.S & Makarov Blues Band & Rocking Chair Band" },
-    { date: "2026-12-17", time: "20:00", act: "Brevis" },
     // 18 Dec stays at 22:00 so the tables already booked for this night stay attached to it (bookings are stored per date + time).
     { date: "2026-12-18", time: "22:00", act: "Tsunami" },
     { date: "2026-12-19", time: "20:00", act: "Kala & Emo Acoustic" },
     { date: "2026-12-19", time: "23:00", act: "Бандата на ПЕ ЦА ТА" },
     { date: "2026-12-21", time: "20:00", act: "Zhana Bergendorff" },
     { date: "2026-12-25", time: "22:00", act: "No More Many More" },
+    { date: "2026-12-28", time: "19:00", act: "Quiz Night - Movies & series" },
     { date: "2026-12-29", time: "19:00", act: "Bait!", allAges: true },
     { date: "2026-12-31", time: "20:00", act: "NYE w/ Samodiva", sub: "Live & Electronic", noReserve: true }
   ]
